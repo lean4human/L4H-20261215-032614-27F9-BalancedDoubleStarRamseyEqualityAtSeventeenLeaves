@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Decide whether $R^3_2(D(17,17))=36$.",
+      "id": "ramsey-equality",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 36) (Fin 3),\n    ∃ (omitted : Fin 3) (f : (Bool ⊕ (Fin 17 ⊕ Fin 17)) ≃ Fin 36),\n      let G : SimpleGraph (Fin 36) := (χ.labelGraph omitted)ᶜ\n      G.Adj (f (.inl false)) (f (.inl true)) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "完全图 $K_{36}$ 的每一种三色边染色，是否都含有一个 $D(17,17)$ 副本，使该副本的全部边共同避开三种颜色中的至少一种？",
+      "id": "chinese-shared-omitted-colour",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 36) (Fin 3),\n    ∃ (omitted : Fin 3) (f : (Bool ⊕ (Fin 17 ⊕ Fin 17)) ≃ Fin 36),\n      let G : SimpleGraph (Fin 36) := (χ.labelGraph omitted)ᶜ\n      G.Adj (f (.inl false)) (f (.inl true)) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge colouring assigns one of three colours to each edge and may leave some colours unused.",
+      "id": "three-colourings",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 36) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges omit at least one of the three colours?",
+      "id": "shared-omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin 3) (f : (Bool ⊕ (Fin 17 ⊕ Fin 17)) ≃ Fin 36),\n      let G : SimpleGraph (Fin 36) := (χ.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(17,17)$ has two adjacent centres and seventeen distinct leaves attached to each centre. The two leaf sets are disjoint.",
+      "id": "spanning-vertices",
+      "lean_fragment": "f : (Bool ⊕ (Fin 17 ⊕ Fin 17)) ≃ Fin 36",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres",
+      "id": "central-edge",
+      "lean_fragment": "G.Adj (f (.inl false)) (f (.inl true))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "seventeen distinct leaves attached to each centre",
+      "id": "left-pendant-edges",
+      "lean_fragment": "(∀ i : Fin 17, G.Adj (f (.inl false)) (f (.inr (.inl i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "seventeen distinct leaves attached to each centre",
+      "id": "right-pendant-edges",
+      "lean_fragment": "(∀ i : Fin 17, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The copy is a subgraph and need not be induced.",
+      "id": "ordinary-copy",
+      "lean_fragment": "G.Adj (f (.inl false)) (f (.inl true)) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-befeba65485f6db33da6aed27af8c3a4ff13963d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a spanning copy in each colouring. One colour must be absent from the central edge and all thirty-four leaf edges. Trureturing's colouring on thirty-seven vertices admits no such double star. Restricting it to thirty-six vertices answers the equality question in the negative. The larger example shows that the Ramsey number is at least thirty-eight.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question for the listed balanced leaf counts in Problem 9.1. Trureturing supplied the counterexample at seventeen leaves per centre by expanding a fourteen-vertex colouring.",
+      "motivation": "A balanced double star with seventeen leaves at each centre fills a complete graph on thirty-six vertices. Khamseh and Safareh ask whether every edge colouring with three available colours already forces such a copy whose edges all avoid the same colour.",
+      "statement": "Decide whether $R^3_2(D(17,17))=36$. Equivalently, does every three-colouring of the edges of the complete graph $K_{36}$ contain a copy of $D(17,17)$ whose edges omit at least one of the three colours?",
+      "title": "Ramsey equality for the balanced double star with seventeen leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在给定染色中找出这样一个生成副本，中心边和三十四条叶边都要避开同一个颜色。Trureturing 给出的三十七点染色没有这种双星，限制到三十六点就能否证取等。原染色还说明避色拉姆齐数至少为三十八。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在问题九点一中提出对所列平衡叶数的取等判定。Trureturing 从十四点染色出发作膨胀，给出了每侧十七叶时的反例。",
+      "motivation": "每侧十七叶的平衡双星有三十六个顶点，同阶完全图中的副本会用尽所有顶点。两位作者问的是，每种三色边染色是否都能在这个阶数迫使一个全部边共同避开某种颜色的副本。",
+      "statement": "判定 $R^3_2(D(17,17))=36$ 是否成立。等价地，完全图 $K_{36}$ 的每一种三色边染色，是否都含有一个 $D(17,17)$ 副本，使该副本的全部边共同避开三种颜色中的至少一种？",
+      "title": "每侧十七叶的平衡双星的避色拉姆齐数能否等于树阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032614-27F9-BalancedDoubleStarRamseyEqualityAtSeventeenLeaves",
+  "review_scope": {
+    "boundary_cases": "K₃₅ 顶点不足，K₃₆ 是第一个容得下这棵树的阶数，K₃₇ 可容一个闲置顶点。原文第二个区间含端点 11 与 27，排除 15，本题参数 17 落在其内。允许只使用一种或两种颜色。",
+    "correspondence": {
+      "conclusion": "冻结命题是等号 R³₂(D(17,17))=36 成立的充要条件。判定它等价于判定每个 K₃₆ 的三色边染色是否含有一个全部树边共同缺少某色的双星副本。证实这一全称命题或证实它的否定，都能回答该叶数的取等问题。",
+      "correspondence": "冻结 README 第 5、28 行分别给出中英文问句，第 13 行给出染色表、副本定义及树阶下界。Target 第 4 至 9 行依次对每种染色选一个共同避开的颜色及一个顶点双射，并在同一颜色类补图中检查全部 35 条树边。避色普通副本给出树顶点到宿主的单射，同阶使它成为双射。反过来，取双射的像及规定的 35 条树边即得该副本。",
+      "definitions": "D(17,17) 有两个相连的中心和两组各 17 个互异且互不相交的叶顶点。按 Definition 1.1，避色 Ramsey 数 R^3_2 是使完全图的任意三色边染色必有一个普通子图副本且该副本共同缺少至少一种颜色的最小阶数。允许颜色未用。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "叶数固定为 a=b=17，颜色表大小固定为三，宿主固定为 K₃₆。染色为无向边到颜色表的任意函数。副本是普通子图。",
+      "reviewer": "site-review-fT1xNeUyflS6wIr-NvVKL9wLwInTOVykmwaJYcATSN0",
+      "scope": "本席位取 Problem 9.1 第二句每个中心十七叶的实例。原句给出两组待判定叶数。第一句另问最小反例叶数。论文 Theorem 1.3 的严格下界适用 a=10、a=15 或 a≥28，星下界估计适用 a≥1。Problem 9.2 另讨论极限、线性超额、至少四色和星下界占优的情形。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026 年 12 月 11 日。第 9 节 Problem 9.1 位于印刷页及 PDF 页第 7 页。第二句转写为“Decide whether $R^3_2(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本席位取第二组的 a=17。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "Target 导入 Mathlib 的完全图边标签、颜色类、简单图补图及邻接，以及有限类型、和类型、双射和命题合取。等号等价性使用 Definition 1.1、顶点下界、Corollary 3.2 的有限上界及强制性质的单调性。Trureturing 的固定声明用于判断冻结命题的真假。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+    "domains": "宿主顶点为 Fin 36，颜色为 Fin 3，可与原文的三色集合任意双射。树顶点为 Bool ⊕ (Fin 17 ⊕ Fin 17)，两个 Bool 元素代表中心，内层两个 Fin 17 分别代表两组叶。树边共 1+17+17=35 条。",
+    "nonvacuity": "单色染色和显式顶点双射提供可检查的实例。单色染色可以避开另一种未使用的颜色。另有从固定十四点染色膨胀出的 K₃₆ 染色，使所有候选见证失败。",
+    "preparer": "site-publication-befeba65485f6db33da6aed27af8c3a4ff13963d",
+    "reviewer": "site-review-fT1xNeUyflS6wIr-NvVKL9wLwInTOVykmwaJYcATSN0",
+    "source_sha256": "7dc40be7a45ad38815152027dc6923a16fbbe2be9f810e4d1fcf139a30dbf3e8",
+    "target_digest": "c372b7bec38cac556380a8b8e72ce0cd8c20085edafb1bb663165b3166f1e52d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of seventeen leaves at each centre.",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question for the listed leaf counts. The Trureturing blow-up construction supplies a counterexample at the order of the tree for seventeen leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出判定所列叶数是否取等的问题。Trureturing 的膨胀构造在每侧十七叶时给出树阶上的反例。",
+    "revision": "befeba65485f6db33da6aed27af8c3a4ff13963d",
+    "sha256": "7dc40be7a45ad38815152027dc6923a16fbbe2be9f810e4d1fcf139a30dbf3e8"
+  },
+  "source_digest": "7dc40be7a45ad38815152027dc6923a16fbbe2be9f810e4d1fcf139a30dbf3e8",
+  "sources": {
+    "README.md": {
+      "sha256": "7dc40be7a45ad38815152027dc6923a16fbbe2be9f810e4d1fcf139a30dbf3e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 36) (Fin 3),\n    ∃ (omitted : Fin 3) (f : (Bool ⊕ (Fin 17 ⊕ Fin 17)) ≃ Fin 36),\n      let G : SimpleGraph (Fin 36) := (χ.labelGraph omitted)ᶜ\n      G.Adj (f (.inl false)) (f (.inl true)) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n        (∀ i : Fin 17, G.Adj (f (.inl true)) (f (.inr (.inr i))))\n",
+    "state": "preparing",
+    "target_digest": "c372b7bec38cac556380a8b8e72ce0cd8c20085edafb1bb663165b3166f1e52d"
+  },
+  "target_id": "proposition"
+}
