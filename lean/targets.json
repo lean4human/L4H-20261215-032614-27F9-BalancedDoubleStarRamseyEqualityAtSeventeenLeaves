@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032614-27F9-BalancedDoubleStarRamseyEqualityAtSeventeenLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c372b7bec38cac556380a8b8e72ce0cd8c20085edafb1bb663165b3166f1e52d",
+      "source": {
+        "revision": "08444f6763a2385de0e4813a4976f014b9a908ea",
+        "path": "README.md",
+        "sha256": "563476129503c655e4403c39cea82890c25cfbbf7011a2e358f606ca6d84d03b",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of seventeen leaves at each centre.",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question for the listed leaf counts. The Trureturing blow-up construction supplies a counterexample at the order of the tree for seventeen leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出判定所列叶数是否取等的问题。Trureturing 的膨胀构造在每侧十七叶时给出树阶上的反例。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(17,17))=36$. Equivalently, does every three-colouring of the edges of the complete graph $K_{36}$ contain a copy of $D(17,17)$ whose edges omit at least one of the three colours?",
+          "title": "Ramsey equality for the balanced double star with seventeen leaves per centre",
+          "value": "This resolves the authors’ equality question for seventeen leaves per centre by deciding whether the order of the tree already forces a colour-avoiding copy."
+        },
+        "zh": {
+          "statement": "判定 $R^3_2(D(17,17))=36$ 是否成立。等价地，完全图 $K_{36}$ 的每一种三色边染色，是否都含有一个 $D(17,17)$ 副本，使副本各边至少避开三种颜色中的一种？",
+          "title": "每侧十七叶的平衡双星的避色拉姆齐数能否等于树阶",
+          "value": "本题判定每侧十七叶时，是否只需与该树同阶的完全图，就能在每种三色边染色中保证出现避色副本。"
+        }
+      }
+    }
+  }
 }
